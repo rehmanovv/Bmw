@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BMW Təqdimatı</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: black;
+      color: white;
+      overflow-x: hidden;
+    }
+    video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    video.visible {
+      opacity: 1;
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+    .btn {
+      background: transparent;
+      border: 2px solid #fff;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      color: white;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: white;
+      color: black;
+    }
+    .extra-text {
+      display: none;
+      margin-top: 30px;
+      max-width: 900px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      text-align: center;
+      color: #ccc;
+    }
+    .insta-footer {
+      position: relative;
+      z-index: 2;
+      background: #111;
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #ddd;
+      border-top: 1px solid #333;
+    }
+    .insta-footer p {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .insta-footer a {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #e1306c;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: background 0.3s ease;
+    }
+    .insta-footer a:hover {
+      background: #c1275b;
+    }
+
+    @media(max-width: 600px) {
+      .content h1 { font-size: 2rem; }
+      .btn { font-size: 1rem; padding: 10px 25px; }
+      .insta-footer { font-size: 1rem; padding: 30px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<video id="video" autoplay muted loop playsinline>
+  <source src="bmw.mp4" type="video/mp4" />
+  Sizin brauzer video formatını dəstəkləmir.
+</video>
+<div class="overlay"></div>
+
+<div class="content">
+  <h1>Kod düzəltməyə və başqalarına öyrətməyə həvəsli bir proqramçıyam.</h1>
+
+  <button class="btn" id="moreBtn" onclick="toggleExtraText()">Daha çox</button>
+
+  <div class="extra-text" id="extraText">
+    <p>🔥 BMW — bu təkcə avtomobil deyil, bu bir həyat tərzidir.</p>
+    <p>🚀 Hər qaz pedalı basıldığında adrenalin damarlarında axır.</p>
+    <p>🏁 Mühərrikin səsi, sükanın hərəkəti sənə nəzarəti xatırladır. Bu maşın deyil, sən özünsən!</p>
+    <p>💎 BMW keyfiyyəti, texnologiyası və dizaynı ilə sürücünü deyil, ruhunu daşıyır.</p>
+    <p>💨 Yolun səsi, təkərlərin nəbzi — bu BMW-nin qəlbidir.</p>
+  </div>
+</div>
+
+<div class="insta-footer">
+  <p>
+    💬 Əgər sən də dizayn və kodlaşdırma öyrənmək istəyirsənsə, mənim Instagram səhifəmdə faydalı məsləhətlər və ilham tapa bilərsən.
+  </p>
+  <a href="https://www.instagram.com/rehmannvv?igsh=N3NzbmxlMWF5bXlx" target="_blank" rel="noopener">
+    @rehmannvv səhifəsinə keç →
+  </a>
+</div>
+
+<script>
+  const video = document.getElementById('video');
+  video.addEventListener('canplay', () => {
+    video.classList.add('visible');
+  });
+
+  function toggleExtraText() {
+    document.getElementById('extraText').style.display = 'block';
+    document.getElementById('moreBtn').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
